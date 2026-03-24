@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FILE FF By razz</title>
+    <style>
+        :root { --primary: #3b82f6; --bg: #020617; --card: #1e293b; }
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background: var(--bg); color: #fff; padding-bottom: 80px; }
+        .container { padding: 20px; max-width: 500px; margin: auto; }
+        
+        /* Status Jam Buka 06.00 - 23.00 */
+        .status-bar { text-align: center; padding: 10px; border-radius: 12px; margin-bottom: 20px; font-weight: bold; font-size: 14px; border: 1px solid rgba(255,255,255,0.1); }
+        .open { background: rgba(34, 197, 94, 0.1); color: #22c55e; }
+        .closed { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
+
+        .box { background: var(--card); border-radius: 15px; padding: 15px; margin-bottom: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+        h3 { border-bottom: 1px solid #334155; padding-bottom: 10px; margin-top: 0; color: var(--primary); }
+        .item-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .item-name { flex: 1; font-size: 14px; }
+        .item-price { margin-right: 15px; font-weight: bold; color: #94a3b8; }
+        .item-btn { background: var(--primary); color: white; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+
+        #cart-btn { position: fixed; bottom: 20px; right: 20px; width: 60px; height: 60px; background: #22c55e; border-radius: 50%; border: none; font-size: 24px; z-index: 99; cursor: pointer; }
+        #cart-count { position: absolute; top: 0; right: 0; background: #ef4444; width: 22px; height: 22px; border-radius: 50%; font-size: 11px; display: flex; align-items: center; justify-content: center; border: 2px solid var(--bg); }
+
+        #checkout-panel { position: fixed; bottom: 90px; right: 20px; width: 300px; background: var(--card); border: 1px solid var(--primary); border-radius: 15px; padding: 20px; display: none; flex-direction: column; z-index: 100; }
+        .pay-btn { background: #334155; color: white; border: 1px solid #475569; padding: 10px; border-radius: 8px; cursor: pointer; margin: 3px; flex: 1; font-size: 10px; }
+        .pay-btn.active { background: #22c55e; color: black; font-weight: bold; }
+
+        #payment-area { background: rgba(0,0,0,0.4); padding: 15px; border-radius: 10px; margin-top: 15px; display: none; text-align: center; border: 1px dashed var(--primary); }
+        .qris-preview-img { width: 100%; border-radius: 5px; margin-top: 10px; border: 2px solid white; }
+
+        #struk-page { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #f3f4f6; color: #000; z-index: 9999; display: none; overflow-y: auto; padding: 20px; }
+        .struk-paper { background: white; padding: 25px; max-width: 350px; margin: auto; border: 2px dashed #000; font-family: 'Courier New', monospace; }
+        .wa-shortcut { display: block; background: #25d366; color: white; text-align: center; padding: 15px; border-radius: 10px; text-decoration: none; font-weight: bold; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 style="text-align: center; margin-bottom: 5px;">📁 RAZZ STORE</h1>
+    <div id="status-toko" class="status-bar">Mengecek Status...</div>
+
+    <div class="box">
+        <h3>🔥 LIST FILE FF</h3>
+        <div class="item-row"><span class="item-name">Aimlock 45%</span><span class="item-price">2k</span><button class="item-btn" onclick="add('Aimlock 45%', 2)">+</button></div>
+        <div class="item-row"><span class="item-name">Aimlock 50%</span><span class="item-price">4k</span><button class="item-btn" onclick="add('Aimlock 50%', 4)">+</button></div>
+        <div class="item-row"><span class="item-name">Aimlock 55%</span><span class="item-price">5k</span><button class="item-btn" onclick="add('Aimlock 55%', 5)">+</button></div>
+        <div class="item-row"><span class="item-name">Aimlock 60%</span><span class="item-price">6k</span><button class="item-btn" onclick="add('Aimlock 60%', 6)">+</button></div>
+        <div class="item-row"><span class="item-name">Aimlock 65%</span><span class="item-price">7k</span><button class="item-btn" onclick="add('Aimlock 65%', 7)">+</button></div>
+        <div class="item-row"><span class="item-name">Aimlock 70%</span><span class="item-price">8k</span><button class="item-btn" onclick="add('Aimlock 70%', 8)">+</button></div>
+        <div class="item-row"><span class="item-name">Aimlock 75%</span><span class="item-price">9k</span><button class="item-btn" onclick="add('Aimlock 75%', 9)">+</button></div>
+        <div class="item-row"><span class="item-name">Aimlock 80%</span><span class="item-price">10k</span><button class="item-btn" onclick="add('Aimlock 80%', 10)">+</button></div>
+        <div class="item-row"><span class="item-name">Aimlock 85%</span><span class="item-price">12k</span><button class="item-btn" onclick="add('Aimlock 85%', 12)">+</button></div>
+        <div class="item-row"><span class="item-name">Aimlock 90%</span><span class="item-price">13k</span><button class="item-btn" onclick="add('Aimlock 90%', 13)">+</button></div>
+        <div class="item-row"><span class="item-name">Badan HS</span><span class="item-price">10k</span><button class="item-btn" onclick="add('Badan HS', 10)">+</button></div>
+        <div class="item-row"><span class="item-name">Hologram Senjata</span><span class="item-price">3k</span><button class="item-btn" onclick="add('Hologram Senjata', 3)">+</button></div>
+        <div class="item-row"><span class="item-name">Hologram Full Body</span><span class="item-price">5k</span><button class="item-btn" onclick="add('Hologram Full Body', 5)">+</button></div>
+        <div class="item-row"><span class="item-name">Glowal Mini</span><span class="item-price">6k</span><button class="item-btn" onclick="add('Glowal Mini', 6)">+</button></div>
+        <div class="item-row"><span class="item-name">Teleport</span><span class="item-price">2k</span><button class="item-btn" onclick="add('Teleport', 2)">+</button></div>
+        <div class="item-row"><span class="item-name">Apk FF V7A</span><span class="item-price">12k</span><button class="item-btn" onclick="add('Apk FF V7A', 12)">+</button></div>
+    </div>
+
+    <div class="box">
+        <h3>📦 APK LAINNYA</h3>
+        <div class="item-row"><span class="item-name">Apk QRIS No KTP</span><span class="item-price">6k</span><button class="item-btn" onclick="add('Apk QRIS No KTP', 6)">+</button></div>
+        <div class="item-row"><span class="item-name">Apk Nonton Film</span><span class="item-price">3k</span><button class="item-btn" onclick="add('Apk Nonton Film', 3)">+</button></div>
+    </div>
+    
+    <div style="font-size: 11px; color: #94a3b8; text-align: center;">
+        🎯 Bonus: Beli 2 File Free 1 Random<br>
+        ⚠️ Rules: No Refund & No Revisi
+    </div>
+</div>
+
+<button id="cart-btn" onclick="toggleCheckout()">🛒<div id="cart-count">0</div></button>
+
+<div id="checkout-panel">
+    <h4>Konfirmasi Pembelian</h4>
+    <div id="cart-list" style="font-size: 12px; max-height: 80px; overflow-y: auto;"></div>
+    <div style="margin-top:10px; font-weight:bold; border-top:1px solid #334155; padding-top:10px;">
+        Total: <span id="total-price" style="float:right">0k</span>
+    </div>
+    <div style="display:flex; margin-top:10px;">
+        <button class="pay-btn" onclick="setMetode('DANA', this)">DANA</button>
+        <button class="pay-btn" onclick="setMetode('GOPAY', this)">GOPAY</button>
+        <button class="pay-btn" onclick="setMetode('QRIS', this)">QRIS</button>
+    </div>
+    <div id="payment-area">
+        <div id="payment-text"></div>
+        <img id="qris-img-preview" src="qris.jpg" class="qris-preview-img" style="display:none;">
+    </div>
+    <button onclick="prosesStruk()" style="background:#f59e0b; border:none; padding:12px; border-radius:8px; font-weight:bold; margin-top:10px; cursor:pointer; width:100%;">CETAK STRUK</button>
+</div>
+
+<div id="struk-page">
+    <div class="struk-paper" id="struk-content"></div>
+    <div style="max-width:350px; margin:auto;">
+        <a href="https://wa.me/6285169402361" class="wa-shortcut">KIRIM STRUK & BUKTI KE WA</a>
+        <button onclick="location.reload()" style="width:100%; margin-top:15px; background:none; border:none; color:#666; cursor:pointer; font-size:12px;">Kembali</button>
+    </div>
+</div>
+
+<script>
+let cart = [];
+let total = 0;
+let metode = "";
+const nomorUtama = "085169402361";
+const nomorCadangan = "089630481350";
+
+function cekJam() {
+    const jam = new Date().getHours();
+    const isBuka = (jam >= 6 && jam < 23);
+    const el = document.getElementById("status-toko");
+    el.innerText = isBuka ? "🟢 TOKO BUKA (06:00 - 23:00)" : "🔴 TOKO TUTUP";
+    el.className = "status-bar " + (isBuka ? "open" : "closed");
+}
+
+function toggleCheckout() {
+    const p = document.getElementById("checkout-panel");
+    p.style.display = (p.style.display === "flex") ? "none" : "flex";
+}
+
+function add(n, h) {
+    cart.push({nama: n, harga: h});
+    total += h;
+    updateUI();
+}
+
+function updateUI() {
+    document.getElementById("cart-list").innerHTML = cart.map(i => `<div>- ${i.nama} (${i.harga}k)</div>`).join('');
+    document.getElementById("total-price").innerText = total + "k";
+    document.getElementById("cart-count").innerText = cart.length;
+}
+
+function setMetode(m, btn) {
+    metode = m;
+    document.querySelectorAll('.pay-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const payArea = document.getElementById("payment-area");
+    const qrisImg = document.getElementById("qris-img-preview");
+    payArea.style.display = "block";
+    if(m === "QRIS") {
+        document.getElementById("payment-text").innerHTML = "Scan QRIS di bawah:";
+        qrisImg.style.display = "block";
+    } else {
+        document.getElementById("payment-text").innerHTML = `Transfer ke:<br><b style="font-size:16px;">${nomorCadangan}</b>`;
+        qrisImg.style.display = "none";
+    }
+}
+
+function prosesStruk() {
+    if (cart.length === 0 || metode === "") return alert("Pilih item & metode bayar!");
+    const tgl = new Date().toLocaleString('id-ID');
+    const orderID = "RZ-" + Math.floor(Math.random() * 100000);
+    let htmlStruk = `
+        <center><h2>RAZZ STORE</h2><small>${tgl}</small><br><b>ID: ${orderID}</b><p>-----------</p></center>
+        ${cart.map(i => `<div>${i.nama} <span style="float:right">${i.harga}k</span></div>`).join('')}
+        <p>-----------</p>
+        <b>TOTAL: <span style="float:right">${total}k</span></b>
+        <p style="margin-top:10px;">Metode: ${metode}<br>${metode==='QRIS'?'':'Ke: '+nomorCadangan}</p>
+        ${metode==='QRIS'?'<center><img src="qris.jpg" style="width:150px; border:1px solid #000;"></center>':''}
+        <p>-----------</p>
+        <center><div style="background:#000; color:#fff; padding:5px; font-weight:bold;">WAJIB SCREENSHOT</div></center>
+    `;
+    document.getElementById("struk-content").innerHTML = htmlStruk;
+    document.getElementById("struk-page").style.display = "block";
+}
+cekJam();
+</script>
+</body>
+</html>
